@@ -8,7 +8,7 @@ directory name, not another application.
 - [Product scope](SCOPE.md): dimensions, materials, assemblies, mechanisms,
   standard CAD parts and external MCP control.
 - [Workshop](WORKSHOP.md): wood stock, materials, hardware and PLA.
-- [Furniture catalogue](FURNITURE-CATALOGUE.md): 126 board/hardware recipes, plus native Workshop integration in source pending a future rebuild.
+- [Furniture catalogue](FURNITURE-CATALOGUE.md): 126 board/hardware recipes and native Workshop integration in the December 19 Windows build.
 - [Design workflows](DESIGN-WORKFLOWS.md): woodworking, hardware and qualification limits.
 - [MCP reference](../mcp.md): external automation.
 - [Lightweight CI](CI.md): bounded source checks, no automatic native build.

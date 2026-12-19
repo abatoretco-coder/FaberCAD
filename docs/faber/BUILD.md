@@ -1,4 +1,23 @@
-# Bounded native build: current Windows blocker
+# Bounded native build: Windows status
+
+## December 19, 2026 Windows build
+
+The owner approved a one-off local build with an 8 GiB Job Object commit cap and
+one Cargo job. The first attempt compiled Solidcore and the application libraries,
+then exposed two unguarded legacy assistant startup calls. Commit `2d237756c`
+corrected the feature gate and added a source-check regression. The incremental
+build succeeded for the desktop, CLI and compatibility alias. Peak committed
+memory was 6,264 MiB across the two attempts; the second attempt's sampled
+working-set peak was 7,401 MiB. Both attempts used one logical CPU and verified
+process-tree cleanup.
+
+The [Windows installer](https://github.com/abatoretco-coder/FaberCAD/releases/tag/faber-windows-2d23775)
+contains the compiled development-profile artifacts. Native catalogue and Workshop
+headless tests passed, as did the isolated safe-mode graphical catalogue test.
+Hardware rendering reached the normal 1 GiB validation limit during the
+insertion test. The installer upgrade from the November reviewed
+package preserved a synthetic personal file. Source checks retain their normal
+1 GiB / 180-second ceiling; the one-off exception applies to this native build.
 
 Automatic CI remains `python scripts/faber_ci.py`, with its existing hard
 1 GiB committed-memory / 180-second validation-tree budget. Native application
@@ -31,7 +50,7 @@ Evidence remains under `target/workshop/build-diagnosis/`. No compiler upgrade,
 pagefile change, elevated privileges, global build settings or CI limit change
 was made.
 
-## Current owner decision
+## Owner decision of November 9, 2026
 
 The owner rejected the proposed 6 GiB commit exception and confirmed that FABER
 will continue on SolidCraft. The unapproved runner and its tests were retired to

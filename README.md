@@ -14,6 +14,14 @@ through MCP; embedded AI is not part of the product scope.
 - [Design workflows and qualification status](docs/faber/DESIGN-WORKFLOWS.md)
 - [External MCP reference](docs/mcp.md)
 
+## Windows installer
+
+[Download FABER for Windows x64](https://github.com/abatoretco-coder/FaberCAD/releases/tag/faber-windows-2d23775).
+The December 19, 2026 development-profile build uses source commit `2d237756c` and includes
+the native furniture catalogue, desktop application and matching MCP CLI. The release includes
+checksums and build provenance. See the [build status](docs/faber/BUILD.md) and
+[catalogue qualification](docs/faber/FURNITURE-CATALOGUE.md).
+
 ## Development and validation
 
 Active checkout: `D:\Projets\FaberCAD`.
@@ -26,7 +34,7 @@ at 180 seconds and 1 GiB. No automatic native build or large suite. See
 [CI policy](docs/faber/CI.md), [build status](docs/faber/BUILD.md) and
 [contributing](CONTRIBUTING.md). Source checks do not qualify an executable.
 
-The existing desktop executable may lag source changes. Furniture imports do not
+Older installed desktop executables may lag source changes. Furniture imports do not
 retain the original FreeCAD feature history; editing trials do not certify
 strength, stability, manufacturing readiness or untested folding mechanisms.
 

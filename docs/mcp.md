@@ -8,8 +8,9 @@ toolbar, palette, scripts and control channel use, and never opens a dialog.
 FABER's furniture catalogue integration adds `execute` `workshop.insert`
 (`id`, unique `name`, optional numeric `dimensions`) and
 `workshop.library`'s `furniture_catalogue` output, using the same native command
-as the Workshop Catalogue tab. This is implemented in source and requires a
-future rebuilt binary; the current executable still uses the portable recipes.
+as the Workshop Catalogue tab. These commands are available in the December 19,
+2026 Windows build from `2d237756c`, with the portable recipes also available
+for older installations.
 See [furniture catalogue](faber/FURNITURE-CATALOGUE.md) for examples and limits.
 
 Persistent headless and bridged sessions expose asynchronous product images through the

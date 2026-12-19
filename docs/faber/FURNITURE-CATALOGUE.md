@@ -14,15 +14,15 @@ supplier drilling pattern, procurement snapshot or product strength rating.
 Board thickness, grade, finish and solid-wood movement need checking against
 actual stock. Screws and other proxies do not qualify a joint for manufacture.
 
-## Use now, without rebuilding FABER
+## Portable catalogue recipes
 
-The portable catalogue is data and command recipes. The existing compiled
-Workshop selector keeps its original presets until a future rebuild. Codex
+The portable catalogue is data and command recipes. The reviewed November
+installation retains its original Workshop presets. Codex
 can read the catalogue, choose an ID and send the resulting
 commands through the existing MCP `batch` tool. No embedded AI or new MCP
 server is required. No dependency was added and no native build was run.
 
-## Native Workshop integration (source, not rebuilt)
+## Native Workshop integration
 
 The Workshop source now has a **Catalogue** tab with English/French reference
 search, board/hardware filters, a result count, editable dimensions and a unique
@@ -54,13 +54,18 @@ Native metadata records the selected ID, effective parameters and
 `effective_recipe_sha256`, including edited dimensions, plus geometry provenance
 and limitations. This is an effective recipe hash, not a native-solid hash.
 
-Seven native engine/UI tests have been added for insertion, dimensions, naming,
-motion, undo/redo, filtering, decimal commas and repeated one-click insertion.
-They were **not compiled or executed**. Only Rust syntax/formatting, source/data
-checks and lightweight Python tests were run. The new interface has not been
-rendered or keyboard/screen-reader qualified: doing so requires a new binary,
-and the owner prohibited compilation for this change. Controls reuse the
-existing labelled form rows and keyboard-operable egui selectors/buttons.
+Seven native engine/UI tests were added in November for insertion, dimensions,
+naming, motion, undo/redo, filtering, decimal commas and repeated one-click
+insertion. Those tests had source-only qualification at the time. The December
+19 Windows development-profile build from `2d237756c` successfully compiled the
+desktop and CLI. Its native catalogue passed a 15-call headless MCP qualification:
+126 entries, editable board dimensions and measured volume, atomic rejection,
+undo/redo, save and reopen. The earlier 13-call Workshop smoke also passed.
+An isolated native GUI session verified the Catalogue tab, board choice,
+insertion and undo in safe mode under the regular 1 GiB validation limit.
+The hardware-rendering insertion attempts reached that limit and lost the GPU
+device. Hardware rendering and the Rust unit-test suite remain separate
+validation scopes.
 
 ## Portable commands
 

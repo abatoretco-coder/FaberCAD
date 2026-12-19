@@ -8,8 +8,9 @@ standard hardware selector. All design actions are also engine/MCP commands.
 
 The [external furniture recipe catalogue](FURNITURE-CATALOGUE.md) adds 126
 board/panel and hardware selections for existing CLI/MCP commands. Its native
-Catalogue tab and atomic `workshop.insert` command are now implemented in source.
-They require a future rebuild; portable recipes remain usable without one.
+Catalogue tab and atomic `workshop.insert` command are included in the Windows
+development-profile build of December 19, 2026. Portable recipes remain
+available for existing installations and external command automation.
 
 `workshop.library {}` lists five generic stock formats (shelf, sheet, back,
 batten, worktop), ten wood/panel material presets, three original PLA templates,
