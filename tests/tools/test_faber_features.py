@@ -135,6 +135,15 @@ class DesktopFeatures(unittest.TestCase):
         self.assertNotIn('std::process::', data)
         self.assertNotIn('std::net::', data)
 
+        desktop = (root / 'apps/solidcraft/src/main.rs').read_text(encoding='utf-8')
+        self.assertRegex(desktop, re.escape('#[cfg(feature = "legacy-embedded-assistant")]')
+                         + r'\s+if !self\.take_focus_unwanted \{\s+'
+                         + r'solidcraft_ui_egui::ai_connect::begin\(&mut self\.solve\);\s+'
+                         + r'solidcraft_ui_egui::agent_chat::begin\(&mut self\.solve\);')
+        self.assertNotRegex(desktop, re.escape('#[cfg(feature = "legacy-embedded-assistant")]')
+                            + r'\s+if !self\.take_focus_unwanted \{\s+'
+                            + r'ctx\.send_viewport_cmd\(egui::ViewportCommand::Focus\);')
+
 
 if __name__ == '__main__':
     unittest.main()

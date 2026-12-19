@@ -203,7 +203,6 @@ impl eframe::App for App {
                 // others. Ask for the foreground once, now that it is on screen; never again, so
                 // later frames don't take the focus from whatever the user moved to. Automation
                 // over the control channel keeps the focus where it is.
-                #[cfg(feature = "legacy-embedded-assistant")]
                 if !self.take_focus_unwanted {
                     ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
                 }
@@ -212,6 +211,7 @@ impl eframe::App for App {
                 #[cfg(target_os = "macos")]
                 std::thread::spawn(solidcraft_ui_egui::cli_link::install_on_launch);
                 // Automation runs (a control port was asked for) leave the user's AI apps alone.
+                #[cfg(feature = "legacy-embedded-assistant")]
                 if !self.take_focus_unwanted {
                     solidcraft_ui_egui::ai_connect::begin(&mut self.solve);
                     solidcraft_ui_egui::agent_chat::begin(&mut self.solve);
