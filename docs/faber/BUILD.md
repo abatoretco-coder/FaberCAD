@@ -14,10 +14,15 @@ process-tree cleanup.
 The [Windows installer](https://github.com/abatoretco-coder/FaberCAD/releases/tag/faber-windows-2d23775)
 contains the compiled development-profile artifacts. Native catalogue and Workshop
 headless tests passed, as did the isolated safe-mode graphical catalogue test.
-Hardware rendering reached the normal 1 GiB validation limit during the
-insertion test. The installer upgrade from the November reviewed
-package preserved a synthetic personal file. Source checks retain their normal
-1 GiB / 180-second ceiling; the one-off exception applies to this native build.
+Hardware rendering first reached the normal 1 GiB validation limit. With owner
+approval, a subsequent 2 GiB / 180-second local test passed on the NVIDIA GeForce
+RTX 5070 using DirectX 12 and default 4x MSAA. The exact packaged desktop reached
+1,108 MiB of committed memory in 9.7 seconds. Screenshots verified the catalogue,
+board insertion, view changes, undo and redo. The draw-triangle diagnostic
+reported zero even though the body was visible and display LOD reported 68
+refined triangles. See the [GPU validation receipt](https://github.com/abatoretco-coder/FaberCAD/releases/download/faber-windows-2d23775/FABER-GPU-VALIDATION.json).
+The installer upgrade from the November reviewed package preserved a synthetic
+personal file. Source checks retain their normal 1 GiB / 180-second ceiling.
 
 Automatic CI remains `python scripts/faber_ci.py`, with its existing hard
 1 GiB committed-memory / 180-second validation-tree budget. Native application

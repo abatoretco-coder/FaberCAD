@@ -63,9 +63,12 @@ desktop and CLI. Its native catalogue passed a 15-call headless MCP qualificatio
 undo/redo, save and reopen. The earlier 13-call Workshop smoke also passed.
 An isolated native GUI session verified the Catalogue tab, board choice,
 insertion and undo in safe mode under the regular 1 GiB validation limit.
-The hardware-rendering insertion attempts reached that limit and lost the GPU
-device. Hardware rendering and the Rust unit-test suite remain separate
-validation scopes.
+The initial hardware-rendering insertion attempts reached that limit and lost the
+GPU device. The owner-approved 2 GiB rerun passed in normal mode using DirectX 12
+on the NVIDIA GeForce RTX 5070 with 4x MSAA. The native GUI showed the inserted
+board, top and isometric views, undo and redo. The [GPU validation receipt](https://github.com/abatoretco-coder/FaberCAD/releases/download/faber-windows-2d23775/FABER-GPU-VALIDATION.json)
+records the exact binary hash, peak commit and screenshot hashes. The native
+Rust unit-test suite remains a separate validation scope.
 
 ## Portable commands
 
